@@ -1,0 +1,783 @@
+/* ============================================================
+   GLOBAL
+============================================================ */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f4f7fb;
+  color: #1f2937;
+}
+
+
+/* ============================================================
+   MAIN CONTAINER
+============================================================ */
+
+.container {
+  max-width: 1100px;
+  margin: 40px auto;
+  padding: 30px;
+}
+
+
+/* ============================================================
+   HEADER
+============================================================ */
+
+.header {
+  background: #172554;
+  color: white;
+  padding: 30px;
+  border-radius: 15px;
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+.header h1 {
+  margin: 0 0 10px;
+  font-size: 30px;
+}
+
+.header p {
+  margin: 0;
+  font-size: 16px;
+}
+
+
+/* ============================================================
+   FORM CARD
+============================================================ */
+
+.form-card {
+  background: white;
+  padding: 25px;
+  border-radius: 15px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+
+.form-card h2 {
+  margin-top: 0;
+  color: #172554;
+}
+
+
+/* ============================================================
+   INPUT GRID
+============================================================ */
+
+.input-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+
+/* ============================================================
+   INPUT GROUP
+============================================================ */
+
+.input-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.input-group label {
+  font-size: 14px;
+  font-weight: bold;
+  margin-bottom: 7px;
+  color: #1f2937;
+}
+
+
+/* ============================================================
+   INPUT BOXES
+============================================================ */
+
+.input-group input,
+.input-group select {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #cbd5e1;
+  border-radius: 7px;
+  font-size: 14px;
+
+  /* IMPORTANT: makes entered text visible */
+  color: #111827;
+
+  /* White background */
+  background-color: #ffffff;
+
+  /* Make sure text is not transparent */
+  opacity: 1;
+
+  /* Normal font */
+  font-family: Arial, sans-serif;
+}
+
+
+/* ============================================================
+   INPUT TEXT
+============================================================ */
+
+.input-group input {
+  color: #111827;
+  background-color: #ffffff;
+  caret-color: #111827;
+}
+
+
+/* ============================================================
+   SELECT TEXT
+============================================================ */
+
+.input-group select {
+  color: #111827;
+  background-color: #ffffff;
+}
+
+
+/* ============================================================
+   SELECT OPTIONS
+============================================================ */
+
+.input-group select option {
+  color: #111827;
+  background-color: #ffffff;
+}
+
+
+/* ============================================================
+   PLACEHOLDER
+============================================================ */
+
+.input-group input::placeholder {
+  color: #6b7280;
+  opacity: 1;
+}
+
+
+/* ============================================================
+   INPUT FOCUS
+============================================================ */
+
+.input-group input:focus,
+.input-group select:focus {
+  outline: none;
+  border-color: #2563eb;
+  color: #111827;
+  background-color: #ffffff;
+}
+
+
+/* ============================================================
+   NUMBER INPUT ARROWS
+============================================================ */
+
+.input-group input[type="number"] {
+  color: #111827;
+  background-color: #ffffff;
+}
+
+
+/* ============================================================
+   DETECT BUTTON
+============================================================ */
+
+.detect-button {
+  width: 100%;
+  margin-top: 25px;
+  padding: 14px;
+  border: none;
+  border-radius: 8px;
+
+  background: #2563eb;
+  color: white;
+
+  font-size: 17px;
+  font-weight: bold;
+
+  cursor: pointer;
+}
+
+.detect-button:hover {
+  background: #1d4ed8;
+}
+
+.detect-button:disabled {
+  background: #94a3b8;
+  cursor: not-allowed;
+}
+
+
+/* ============================================================
+   RESET BUTTON
+============================================================ */
+
+.reset-button {
+  width: 100%;
+  margin-top: 12px;
+  padding: 12px;
+
+  border: 1px solid #64748b;
+  border-radius: 8px;
+
+  background: white;
+  color: #334155;
+
+  font-size: 16px;
+  font-weight: bold;
+
+  cursor: pointer;
+}
+
+.reset-button:hover {
+  background: #f1f5f9;
+}
+
+.reset-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+
+/* ============================================================
+   RESULT CARD
+============================================================ */
+
+.result-card {
+  margin-top: 25px;
+  padding: 25px;
+
+  background: white;
+  border-radius: 15px;
+
+  text-align: center;
+
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+
+.result-card h2 {
+  margin-top: 0;
+  margin-bottom: 15px;
+}
+
+.result-card p {
+  margin: 8px 0;
+}
+
+
+/* ============================================================
+   NORMAL / ATTACK
+============================================================ */
+
+.normal {
+  color: #15803d;
+}
+
+.attack {
+  color: #dc2626;
+}
+
+
+/* ============================================================
+   SHAP CARD
+============================================================ */
+
+.shap-card {
+  margin-top: 25px;
+  padding: 25px;
+
+  background: white;
+  border-radius: 15px;
+
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+
+.shap-card h2 {
+  margin-top: 0;
+  color: #172554;
+  text-align: center;
+}
+
+.shap-description {
+  text-align: center;
+  color: #64748b;
+  margin-bottom: 25px;
+}
+
+
+/* ============================================================
+   SHAP LIST
+============================================================ */
+
+.shap-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+
+/* ============================================================
+   SHAP ITEM
+============================================================ */
+
+.shap-item {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+
+  padding: 15px;
+
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+
+  background: #f8fafc;
+}
+
+
+/* ============================================================
+   SHAP RANK
+============================================================ */
+
+.shap-rank {
+  min-width: 32px;
+  height: 32px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+
+  background: #172554;
+  color: white;
+
+  font-weight: bold;
+}
+
+
+/* ============================================================
+   SHAP FEATURE INFORMATION
+============================================================ */
+
+.shap-info {
+  flex: 1;
+
+  display: flex;
+  flex-direction: column;
+
+  gap: 5px;
+}
+
+.shap-info strong {
+  font-size: 15px;
+  color: #1e293b;
+}
+
+.shap-info span {
+  font-size: 13px;
+  color: #64748b;
+}
+
+
+/* ============================================================
+   SHAP POSITIVE
+============================================================ */
+
+.shap-positive {
+  min-width: 100px;
+
+  text-align: right;
+
+  color: #dc2626;
+
+  font-weight: bold;
+}
+
+
+/* ============================================================
+   SHAP NEGATIVE
+============================================================ */
+
+.shap-negative {
+  min-width: 100px;
+
+  text-align: right;
+
+  color: #15803d;
+
+  font-weight: bold;
+}
+
+
+/* ============================================================
+   SHAP NOTE
+============================================================ */
+
+.shap-note {
+  margin-top: 20px;
+  padding: 15px;
+
+  border-radius: 10px;
+
+  background: #eff6ff;
+
+  color: #334155;
+
+  line-height: 1.7;
+
+  font-size: 14px;
+}
+
+
+/* ============================================================
+   MOBILE / TABLET
+============================================================ */
+
+@media (max-width: 800px) {
+
+  .input-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+}
+
+
+/* ============================================================
+   MOBILE
+============================================================ */
+
+@media (max-width: 550px) {
+
+  .input-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .container {
+    padding: 15px;
+    margin: 15px auto;
+  }
+
+  .header {
+    padding: 22px;
+  }
+
+  .header h1 {
+    font-size: 24px;
+  }
+
+  .shap-item {
+    gap: 10px;
+  }
+
+  .shap-positive,
+  .shap-negative {
+    min-width: 75px;
+    font-size: 13px;
+  }
+
+}
+
+/* ============================================================
+   AUTHENTICATION PAGES
+============================================================ */
+.auth-page {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  background: #ffffff;
+  color: #172033;
+}
+
+.auth-visual {
+  min-height: 100vh;
+  padding: 42px clamp(28px, 6vw, 86px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  color: #ffffff;
+  background:
+    radial-gradient(circle at 78% 18%, rgba(37, 99, 235, 0.38), transparent 32%),
+    linear-gradient(145deg, #07152f 0%, #102b59 55%, #123d75 100%);
+  overflow: hidden;
+  position: relative;
+}
+
+.auth-visual::after {
+  content: "";
+  position: absolute;
+  width: 430px;
+  height: 430px;
+  right: -190px;
+  bottom: 8%;
+  border: 1px solid rgba(147, 197, 253, 0.18);
+  border-radius: 50%;
+  box-shadow: 0 0 0 45px rgba(147, 197, 253, 0.035),
+              0 0 0 95px rgba(147, 197, 253, 0.025);
+}
+
+.auth-brand {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  font-size: 13px;
+  letter-spacing: 2px;
+  font-weight: 800;
+}
+
+.auth-shield {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(191, 219, 254, 0.45);
+  border-radius: 12px;
+  color: #bfdbfe;
+  font-size: 20px;
+}
+
+.auth-visual-copy {
+  max-width: 560px;
+  position: relative;
+  z-index: 1;
+  margin: 70px 0;
+}
+
+.auth-eyebrow {
+  margin: 0 0 14px;
+  color: #94a3b8;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.auth-visual-copy h1 {
+  margin: 0 0 22px;
+  font-size: clamp(38px, 5vw, 62px);
+  line-height: 1.08;
+  letter-spacing: -1.8px;
+}
+
+.auth-visual-copy > p:not(.auth-eyebrow) {
+  max-width: 460px;
+  color: #cbd5e1;
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+.auth-points {
+  display: grid;
+  gap: 13px;
+  margin-top: 32px;
+  color: #dbeafe;
+  font-size: 14px;
+}
+
+.auth-visual-footer {
+  color: #94a3b8;
+  font-size: 10px;
+  letter-spacing: 1.7px;
+  position: relative;
+  z-index: 1;
+}
+
+.auth-panel {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 48px 28px;
+}
+
+.auth-form-wrap {
+  width: min(100%, 420px);
+}
+
+.auth-mobile-brand {
+  display: none;
+  color: #1d4ed8;
+  font-weight: 900;
+  letter-spacing: 1.5px;
+  margin-bottom: 42px;
+}
+
+.auth-blue {
+  color: #2563eb;
+}
+
+.auth-form-wrap h2 {
+  margin: 0;
+  color: #111827;
+  font-size: 29px;
+  letter-spacing: -0.7px;
+}
+
+.auth-subtitle {
+  margin: 11px 0 28px;
+  color: #64748b;
+  line-height: 1.6;
+  font-size: 14px;
+}
+
+.auth-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5px;
+  padding: 5px;
+  border-radius: 10px;
+  background: #f1f5f9;
+  margin-bottom: 25px;
+}
+
+.auth-tab {
+  border: 0;
+  border-radius: 7px;
+  padding: 11px;
+  background: transparent;
+  color: #64748b;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.auth-tab.active {
+  background: #ffffff;
+  color: #1d4ed8;
+  box-shadow: 0 1px 5px rgba(15, 23, 42, 0.10);
+}
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.auth-form label {
+  margin-top: 7px;
+  color: #334155;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.auth-form input {
+  width: 100%;
+  padding: 13px 14px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  color: #0f172a;
+  background: #ffffff;
+  font-size: 14px;
+  outline: none;
+}
+
+.auth-form input:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+.auth-submit {
+  margin-top: 16px;
+  border: 0;
+  border-radius: 8px;
+  padding: 14px;
+  background: #1d4ed8;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.auth-submit:hover {
+  background: #1e40af;
+}
+
+.auth-submit:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+.auth-message,
+.auth-error {
+  border-radius: 8px;
+  padding: 11px 12px;
+  margin-top: 5px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.auth-message {
+  color: #166534;
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
+}
+
+.auth-error {
+  color: #b91c1c;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+}
+
+.auth-security-note {
+  margin-top: 24px;
+  text-align: center;
+  color: #94a3b8;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.auth-loading {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  color: #334155;
+  background: #f8fafc;
+  font-weight: 700;
+}
+
+.dashboard-userbar {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 18px;
+  color: #dbeafe;
+  font-size: 13px;
+}
+
+.dashboard-userbar button {
+  border: 1px solid rgba(255,255,255,0.55);
+  border-radius: 7px;
+  padding: 7px 14px;
+  background: transparent;
+  color: white;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.dashboard-userbar button:hover {
+  background: rgba(255,255,255,0.12);
+}
+
+@media (max-width: 800px) {
+  .auth-page {
+    grid-template-columns: 1fr;
+  }
+
+  .auth-visual {
+    display: none;
+  }
+
+  .auth-panel {
+    min-height: 100vh;
+    padding: 35px 22px;
+  }
+
+  .auth-mobile-brand {
+    display: block;
+  }
+}
